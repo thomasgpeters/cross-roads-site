@@ -1,0 +1,6 @@
+# Theme picker. Add a theme: copy assets/css/themes/base.css, change its tokens, add a line here.
+# "mode" tells Bootstrap which component colors to use.
+- { id: base,     label: Base,     icon: circle-half, mode: light }
+- { id: light,    label: Light,    icon: sun,         mode: light }
+- { id: dark,     label: Dark,     icon: moon-stars,  mode: dark }
+- { id: colorful, label: Colorful, icon: palette,     mode: light }

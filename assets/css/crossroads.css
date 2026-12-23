@@ -1,0 +1,352 @@
+/* ==========================================================================
+   Cross-Roads — structural styles
+   --------------------------------------------------------------------------
+   This file holds LAYOUT and MOTION only. Every color, font and radius is a
+   design token (--cr-*) defined by the active theme in css/themes/*.css.
+   Rule of thumb: if you are typing a color here, it belongs in a theme.
+   ========================================================================== */
+
+/* --- Token bridge: Bootstrap 5 reads its own variables; feed them ours. --- */
+html[class*="cr-theme-"] {
+  --bs-body-bg: var(--cr-bg);
+  --bs-body-color: var(--cr-text);
+  --bs-body-font-family: var(--cr-font-body);
+  --bs-border-color: var(--cr-border);
+  --bs-link-color: var(--cr-link);
+  --bs-link-hover-color: var(--cr-link-hover);
+  --bs-border-radius: var(--cr-radius);
+  --bs-card-bg: var(--cr-surface);
+  color-scheme: var(--cr-color-scheme, light);
+}
+
+body {
+  background: var(--cr-bg);
+  color: var(--cr-text);
+  font-family: var(--cr-font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .35s ease, color .35s ease;
+}
+
+h1, h2, h3, h4, h5, .cr-hero-title, .cr-section-title, .navbar-brand {
+  font-family: var(--cr-font-heading);
+  letter-spacing: var(--cr-heading-tracking, 0);
+}
+
+a { color: var(--cr-link); }
+a:hover { color: var(--cr-link-hover); }
+
+.cr-muted { color: var(--cr-muted); }
+
+:focus-visible {
+  outline: 3px solid var(--cr-focus);
+  outline-offset: 2px;
+}
+
+.cr-skip-link:focus {
+  position: fixed; top: .5rem; left: .5rem; z-index: 2000;
+  padding: .5rem 1rem; border-radius: var(--cr-radius);
+  background: var(--cr-primary); color: var(--cr-primary-contrast);
+}
+
+/* --- Navbar ---------------------------------------------------------------
+   Floats transparently over the page's hero, then becomes a solid themed bar
+   once the visitor scrolls (parallax.js sets html[data-cr-scrolled]).
+   Every page opens with a hero, so nothing sits underneath it.          */
+.cr-navbar {
+  --cr-nav-fg: var(--cr-nav-text);
+  background: var(--cr-nav-bg);
+  border-bottom: 1px solid var(--cr-border);
+  box-shadow: var(--cr-shadow);
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  padding-top: .35rem; padding-bottom: .35rem;
+  transition: padding .3s ease, box-shadow .3s ease, background-color .3s ease, border-color .3s ease;
+}
+html:not([data-cr-scrolled="true"]) .cr-navbar {
+  --cr-nav-fg: var(--cr-hero-text);
+  background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0)) border-box no-repeat;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding-top: 1rem; padding-bottom: 1rem;
+}
+.cr-navbar .nav-link,
+.cr-navbar .navbar-brand { color: var(--cr-nav-fg); }
+.cr-navbar .nav-link { font-weight: 600; border-radius: var(--cr-radius); padding-inline: .75rem !important; }
+.cr-navbar .nav-link:hover { color: var(--cr-primary); }
+.cr-navbar .nav-link.active { color: var(--cr-primary); background: var(--cr-nav-active-bg); }
+html:not([data-cr-scrolled="true"]) .cr-navbar .nav-link { text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+html:not([data-cr-scrolled="true"]) .cr-navbar .nav-link:hover,
+html:not([data-cr-scrolled="true"]) .cr-navbar .nav-link.active { color: var(--cr-hero-text); background: rgba(255,255,255,.16); }
+.cr-navbar .navbar-toggler { border-color: var(--cr-border); }
+.cr-navbar .navbar-toggler-icon { filter: var(--cr-toggler-filter, none); }
+html:not([data-cr-scrolled="true"]) .cr-navbar .navbar-toggler { border-color: rgba(255,255,255,.6); }
+html:not([data-cr-scrolled="true"]) .cr-navbar .navbar-toggler-icon { filter: invert(1); }
+
+/* Logo: docroot/img/brand/crossroads-logo.png used as a mask, so its color
+   is a theme token. 1206 x 586 source -> aspect 2.058. */
+.cr-brand { padding: 0; margin-right: 1.5rem; line-height: 0; }
+.cr-logo {
+  display: inline-block;
+  height: var(--cr-logo-h, 46px);
+  aspect-ratio: 1206 / 586;
+  background: var(--cr-logo-color, var(--cr-nav-fg));
+  -webkit-mask: url("../img/brand/crossroads-logo.png") center / contain no-repeat;
+          mask: url("../img/brand/crossroads-logo.png") center / contain no-repeat;
+  transition: height .3s ease, background-color .3s ease;
+}
+html:not([data-cr-scrolled="true"]) .cr-logo {
+  --cr-logo-h: clamp(58px, 9vw, 84px);
+  background: var(--cr-hero-text);
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,.45));
+}
+
+/* Mobile: the opened menu needs a solid panel even over the hero. */
+@media (max-width: 991.98px) {
+  .cr-navbar .navbar-collapse.show {
+    margin-top: .5rem; padding: .5rem 1rem;
+    background: var(--cr-nav-bg-solid, var(--cr-surface));
+    border-radius: var(--cr-radius-lg);
+    box-shadow: var(--cr-shadow-lift);
+  }
+  html .cr-navbar .navbar-collapse.show .nav-link { color: var(--cr-nav-text); text-shadow: none; background: transparent; }
+  html .cr-navbar .navbar-collapse.show .nav-link.active { color: var(--cr-primary); background: var(--cr-nav-active-bg); }
+  .cr-navbar .navbar-collapse.show .cr-theme-picker .btn { color: var(--cr-nav-text); border-color: var(--cr-border); }
+}
+
+.cr-theme-picker .btn {
+  color: var(--cr-nav-fg);
+  border-color: var(--cr-border);
+}
+.cr-theme-picker .btn.active,
+.cr-theme-picker .btn:hover {
+  background: var(--cr-primary);
+  border-color: var(--cr-primary);
+  color: var(--cr-primary-contrast);
+}
+@media (max-width: 991.98px) {
+  .cr-theme-picker { margin: .5rem 0 1rem; }
+}
+
+/* --- Buttons --------------------------------------------------------------- */
+.cr-btn-primary {
+  background: var(--cr-primary);
+  border: 2px solid var(--cr-primary);
+  color: var(--cr-primary-contrast);
+  font-weight: 700;
+  border-radius: var(--cr-radius-pill);
+  padding-inline: 1.5rem;
+  box-shadow: var(--cr-shadow-btn);
+  transition: transform .15s ease, box-shadow .15s ease, background-color .2s ease;
+}
+.cr-btn-primary:hover, .cr-btn-primary:focus-visible {
+  background: var(--cr-primary-hover);
+  border-color: var(--cr-primary-hover);
+  color: var(--cr-primary-contrast);
+  transform: translateY(-2px);
+}
+.cr-btn-ghost {
+  background: transparent;
+  border: 2px solid var(--cr-hero-text);
+  color: var(--cr-hero-text);
+  font-weight: 700;
+  border-radius: var(--cr-radius-pill);
+  padding-inline: 1.5rem;
+  transition: transform .15s ease, background-color .2s ease;
+}
+.cr-btn-ghost:hover, .cr-btn-ghost:focus-visible {
+  background: var(--cr-hero-text);
+  color: var(--cr-hero-ghost-hover-text);
+  transform: translateY(-2px);
+}
+.cr-btn-outline {
+  border: 2px solid var(--cr-primary);
+  color: var(--cr-primary);
+  border-radius: var(--cr-radius-pill);
+  font-weight: 600;
+}
+.cr-btn-outline:hover { background: var(--cr-primary); color: var(--cr-primary-contrast); }
+
+/* --- Parallax hero ---------------------------------------------------------- */
+.cr-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  color: var(--cr-hero-text);
+  background: var(--cr-land-near);
+}
+.cr-hero-full { min-height: 100svh; padding: 9rem 0 8rem; }
+.cr-hero-band { min-height: clamp(380px, 58vh, 560px); padding: 8rem 0 4rem; }
+
+.cr-hero-layers { position: absolute; inset: 0; z-index: -1; }
+.cr-layer {
+  position: absolute;
+  left: 0; right: 0; top: 0; bottom: 0;
+  will-change: transform;
+  transform-origin: 50% 70%;
+}
+/* Layers that move a lot get extra canvas so edges never show. */
+.cr-layer-sky, .cr-layer-photo { top: -20%; bottom: -20%; }
+.cr-layer-svg, .cr-layer-img { display: block; width: 100%; height: 100%; }
+.cr-layer-img { object-fit: cover; }
+
+/* Photo heroes: the cab frame sits above a darkening scrim for text contrast. */
+.cr-layer-cab { z-index: 2; }
+.cr-hero-scrim {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, var(--cr-scrim-top) 0%, var(--cr-scrim-mid) 45%, var(--cr-scrim-bottom) 100%);
+  pointer-events: none;
+}
+
+.cr-hero-content { position: relative; z-index: 3; text-align: center; max-width: 52rem; }
+.cr-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  font-weight: 700;
+  font-size: .85rem;
+  color: var(--cr-hero-eyebrow);
+  margin-bottom: .75rem;
+}
+.cr-hero-title {
+  font-size: clamp(2rem, 5.2vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.08;
+  margin-bottom: 1rem;
+  text-shadow: var(--cr-hero-text-shadow);
+}
+.cr-hero-band .cr-hero-title { font-size: clamp(1.8rem, 4vw, 2.9rem); }
+.cr-hero-lead {
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  max-width: 40rem;
+  margin: 0 auto 2rem;
+  opacity: .95;
+  text-shadow: var(--cr-hero-text-shadow);
+}
+
+/* --- Sections ---------------------------------------------------------------- */
+.cr-section { padding: clamp(3rem, 8vw, 6rem) 0; }
+.cr-section-tinted { background: var(--cr-surface-alt); }
+.cr-section-title { text-align: center; font-weight: 800; font-size: clamp(1.7rem, 3.5vw, 2.5rem); margin-bottom: .75rem; }
+.cr-section-intro { text-align: center; color: var(--cr-muted); max-width: 42rem; margin: 0 auto 2.5rem; font-size: 1.1rem; }
+
+.cr-prose { max-width: 46rem; margin: 0 auto; font-size: 1.1rem; line-height: 1.75; }
+.cr-prose h2 { font-size: 1.6rem; font-weight: 800; margin: 2.5rem 0 1rem; }
+.cr-prose blockquote,
+.cr-step blockquote {
+  border-left: 4px solid var(--cr-accent);
+  padding: .75rem 1.25rem;
+  margin: 1.5rem 0;
+  background: var(--cr-quote-bg);
+  border-radius: 0 var(--cr-radius) var(--cr-radius) 0;
+  font-style: italic;
+}
+.cr-prose cite, .cr-step cite {
+  display: block; font-style: normal; font-weight: 700;
+  font-size: .9rem; margin-top: .5rem; color: var(--cr-accent);
+}
+
+/* Gospel steps */
+.cr-step {
+  position: relative;
+  height: 100%;
+  padding: 2.25rem 1.5rem 1.5rem;
+  background: var(--cr-surface);
+  border: 1px solid var(--cr-border);
+  border-radius: var(--cr-radius-lg);
+  box-shadow: var(--cr-shadow);
+}
+.cr-step blockquote { margin: 1rem 0 0; font-size: .98rem; }
+.cr-step-num {
+  position: absolute; top: -1.1rem; left: 1.5rem;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--cr-primary); color: var(--cr-primary-contrast);
+  font-weight: 800; font-family: var(--cr-font-heading);
+  box-shadow: var(--cr-shadow-btn);
+}
+
+/* Cards */
+.cr-card {
+  background: var(--cr-surface);
+  color: var(--cr-text);
+  border: 1px solid var(--cr-border);
+  border-radius: var(--cr-radius-lg);
+  box-shadow: var(--cr-shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.cr-action-cards .cr-card:hover { transform: translateY(-6px); box-shadow: var(--cr-shadow-lift); }
+.cr-card-icon {
+  width: 3.25rem; height: 3.25rem; border-radius: var(--cr-radius);
+  display: grid; place-items: center; font-size: 1.5rem;
+  background: var(--cr-icon-bg); color: var(--cr-primary);
+  margin-bottom: 1rem;
+}
+.cr-card .card-text { color: var(--cr-muted); }
+
+/* Forms */
+.cr-form-narrow { max-width: 40rem; margin: 0 auto; }
+.cr-card .form-control {
+  background: var(--cr-input-bg);
+  color: var(--cr-text);
+  border-color: var(--cr-border);
+}
+.cr-card .form-control::placeholder { color: var(--cr-muted); opacity: .8; }
+.cr-card .form-control:focus {
+  border-color: var(--cr-primary);
+  box-shadow: 0 0 0 .25rem var(--cr-focus-ring);
+}
+.cr-card .form-control.is-invalid { border-color: var(--cr-danger); }
+.cr-card .form-label { font-weight: 600; }
+.cr-card input[type="checkbox"] { margin-right: .5rem; accent-color: var(--cr-primary); }
+
+/* Footer */
+.cr-footer { background: var(--cr-footer-bg); color: var(--cr-footer-text); border-top: 1px solid var(--cr-border); }
+.cr-footer-verse { font-style: italic; }
+.cr-footer-verse cite { font-style: normal; font-weight: 700; margin-left: .35rem; color: var(--cr-accent); }
+.cr-social-icon {
+  display: inline-grid; place-items: center;
+  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  border: 1px solid var(--cr-border);
+  color: var(--cr-footer-text); font-size: 1.25rem;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+.cr-social-icon:hover { background: var(--cr-primary); color: var(--cr-primary-contrast); transform: translateY(-2px); }
+
+/* --- Scroll reveal (only when parallax.js says motion is on) ------------------ */
+html[data-cr-motion="on"] .cr-reveal:not([data-cr-visible]) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+html[data-cr-motion="on"] .cr-reveal {
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+}
+html[data-cr-motion="on"] .row > .cr-reveal:nth-child(2) { transition-delay: .08s; }
+html[data-cr-motion="on"] .row > .cr-reveal:nth-child(3) { transition-delay: .16s; }
+html[data-cr-motion="on"] .row > .cr-reveal:nth-child(4) { transition-delay: .24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .cr-layer { transform: none !important; }
+}
+
+/* --- On the Road posts (public) ---------------------------------------------
+   Added after design-v1.0: new components only, built from existing tokens. */
+.cr-pre-line { white-space: pre-line; }
+.cr-road-log { display: grid; gap: 1.5rem; max-width: 46rem; margin: 0 auto; }
+.cr-road-post { overflow: hidden; }
+.cr-road-photo {
+  display: block; width: 100%;
+  aspect-ratio: 4 / 3; object-fit: cover;
+  background: var(--cr-surface-alt);
+}
+.cr-road-post .card-body { padding: 1.5rem; }
+.cr-road-meta { color: var(--cr-accent); margin-bottom: .35rem; }
+.cr-road-post .card-text { font-size: 1.08rem; line-height: 1.7; color: var(--cr-text); }
+
+/* --- Hill Cross photo scene (design-v1.1 candidate) ---------------------------
+   Its layers only drift downward (data-cr-forward), so they need spare
+   canvas above the band and none below. */
+.cr-layer-photo-top { top: -20%; bottom: 0; }

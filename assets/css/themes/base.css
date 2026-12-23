@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Theme: Base — plain and fast
+   System fonts, neutral grays, standard Bootstrap blue, minimal shadows.
+   A good reference when building a new theme: every token, nothing fancy.
+   ========================================================================== */
+html.cr-theme-base {
+  --cr-color-scheme: light;
+
+  --cr-font-heading: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cr-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cr-heading-tracking: 0;
+
+  --cr-bg: #ffffff;
+  --cr-surface: #ffffff;
+  --cr-surface-alt: #f8f9fa;
+  --cr-text: #212529;
+  --cr-muted: #6c757d;
+  --cr-border: #dee2e6;
+  --cr-quote-bg: #f8f9fa;
+  --cr-input-bg: #ffffff;
+  --cr-icon-bg: #e7f1ff;
+
+  --cr-primary: #0d6efd;
+  --cr-primary-hover: #0b5ed7;
+  --cr-primary-contrast: #ffffff;
+  --cr-accent: #0d6efd;
+  --cr-cross-accent: #212529;
+  --cr-link: #0d6efd;
+  --cr-link-hover: #0a58ca;
+  --cr-danger: #dc3545;
+  --cr-focus: #0d6efd;
+  --cr-focus-ring: rgba(13, 110, 253, .25);
+
+  --cr-nav-bg: #ffffff;
+  --cr-nav-text: #212529;
+  --cr-nav-active-bg: #e7f1ff;
+  --cr-footer-bg: #f8f9fa;
+  --cr-footer-text: #495057;
+
+  --cr-radius: .375rem;
+  --cr-radius-lg: .5rem;
+  --cr-radius-pill: .375rem;
+  --cr-shadow: none;
+  --cr-shadow-lift: 0 4px 12px rgba(0, 0, 0, .08);
+  --cr-shadow-btn: none;
+
+  --cr-hero-text: #ffffff;
+  --cr-hero-eyebrow: #e9ecef;
+  --cr-hero-ghost-hover-text: #212529;
+  --cr-hero-text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
+  --cr-scrim-top: rgba(0, 0, 0, .40);
+  --cr-scrim-mid: rgba(0, 0, 0, .30);
+  --cr-scrim-bottom: rgba(0, 0, 0, .55);
+
+  --cr-sky-top: #5c6b7a;
+  --cr-sky-mid: #9aa8b5;
+  --cr-sky-horizon: #d6dde3;
+  --cr-sun: #f8f9fa;
+  --cr-star: rgba(255, 255, 255, 0);
+  --cr-land-far: #7d8790;
+  --cr-land-mid: #4d555d;
+  --cr-land-near: #2b3035;
+  --cr-road: #3a4047;
+  --cr-road-line: #f8f9fa;
+}

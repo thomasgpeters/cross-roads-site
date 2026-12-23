@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% assign s = site.data.strings.blog %}
+{% capture meta %}{% include post-meta.html post=page %}{% endcapture %}
+{% assign title = page.title | escape %}
+{% include hero.html scene="openroad" eyebrow=meta title=title %}
+<article class="cr-section">
+  <div class="container">
+    {% if page.photo %}<img class="cr-post-photo" src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt | escape }}">{% endif %}
+    <div class="cr-prose">
+{{ content }}
+    </div>
+    <nav class="cr-post-nav" aria-label="More posts">
+      <span>{% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ s.older }}: {{ page.previous.title | escape }}</a>{% endif %}</span>
+      <a class="btn cr-btn-outline" href="{{ '/blog/' | relative_url }}">{{ s.all }}</a>
+      <span>{% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ s.newer }}: {{ page.next.title | escape }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>{% endif %}</span>
+    </nav>
+  </div>
+</article>

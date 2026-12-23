@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Theme: Colorful — "stained glass"
+   Bold violet and magenta with teal accents; rounder shapes, a vivid sunset.
+   ========================================================================== */
+html.cr-theme-colorful {
+  --cr-color-scheme: light;
+
+  --cr-font-heading: "Oswald", "Arial Narrow", system-ui, sans-serif;
+  --cr-font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cr-heading-tracking: .02em;
+
+  --cr-bg: #fffaf3;
+  --cr-surface: #ffffff;
+  --cr-surface-alt: #f4edff;
+  --cr-text: #24123f;
+  --cr-muted: #5f4f78;
+  --cr-border: #e6dbf7;
+  --cr-quote-bg: #f1fbfa;
+  --cr-input-bg: #ffffff;
+  --cr-icon-bg: linear-gradient(135deg, #ede1ff, #ffe1f0);
+
+  --cr-primary: #6d28d9;
+  --cr-primary-hover: #5b1fbb;
+  --cr-primary-contrast: #ffffff;
+  --cr-accent: #0f8f86;
+  --cr-cross-accent: #db2777;
+  --cr-link: #6d28d9;
+  --cr-link-hover: #b0195f;
+  --cr-danger: #c81e3a;
+  --cr-focus: #0f8f86;
+  --cr-focus-ring: rgba(109, 40, 217, .25);
+
+  --cr-nav-bg: rgba(255, 250, 243, .88);
+  --cr-nav-text: #24123f;
+  --cr-nav-active-bg: #efe4ff;
+  --cr-footer-bg: linear-gradient(120deg, #2a0f55, #5b1350);
+  --cr-footer-text: #f2e8ff;
+
+  --cr-radius: .9rem;
+  --cr-radius-lg: 1.4rem;
+  --cr-radius-pill: 999px;
+  --cr-shadow: 0 8px 24px rgba(109, 40, 217, .10);
+  --cr-shadow-lift: 0 18px 44px rgba(219, 39, 119, .20);
+  --cr-shadow-btn: 0 8px 20px rgba(109, 40, 217, .35);
+
+  --cr-hero-text: #ffffff;
+  --cr-hero-eyebrow: #ffd1ea;
+  --cr-hero-ghost-hover-text: #24123f;
+  --cr-hero-text-shadow: 0 2px 18px rgba(36, 18, 63, .5);
+  --cr-scrim-top: rgba(42, 15, 85, .35);
+  --cr-scrim-mid: rgba(91, 19, 80, .10);
+  --cr-scrim-bottom: rgba(42, 15, 85, .55);
+
+  --cr-sky-top: #3a1a8a;
+  --cr-sky-mid: #e0368c;
+  --cr-sky-horizon: #ffb347;
+  --cr-sun: #fff3b0;
+  --cr-star: rgba(255, 255, 255, .5);
+  --cr-land-far: #7b3fa0;
+  --cr-land-mid: #3d1f6b;
+  --cr-land-near: #23103f;
+  --cr-road: #2f1d4f;
+  --cr-road-line: #5ef2d6;
+}
+
+/* A gradient primary button for this theme only. */
+html.cr-theme-colorful .cr-btn-primary {
+  background: linear-gradient(120deg, #6d28d9, #db2777);
+  border-color: transparent;
+}
+html.cr-theme-colorful .cr-step-num { background: linear-gradient(135deg, #0f8f86, #6d28d9); }

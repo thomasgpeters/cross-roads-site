@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Theme: Light — "sunrise on the interstate"
+   Warm daylight palette taken from the home-page photo: amber sun, slate road.
+   Scope every rule to html.cr-theme-light so all themes can load at once.
+   ========================================================================== */
+html.cr-theme-light {
+  --cr-color-scheme: light;
+
+  /* Type */
+  --cr-font-heading: "Oswald", "Arial Narrow", system-ui, sans-serif;
+  --cr-font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cr-heading-tracking: .01em;
+
+  /* Surfaces & text */
+  --cr-bg: #fbf8f4;
+  --cr-surface: #ffffff;
+  --cr-surface-alt: #f3ece3;
+  --cr-text: #1d2430;
+  --cr-muted: #5b6474;
+  --cr-border: #e4dacd;
+  --cr-quote-bg: #fff6ea;
+  --cr-input-bg: #ffffff;
+  --cr-icon-bg: #fdebd6;
+
+  /* Brand */
+  --cr-primary: #b8500c;
+  --cr-primary-hover: #973f06;
+  --cr-primary-contrast: #ffffff;
+  --cr-accent: #b8500c;
+  --cr-cross-accent: #d9661a;
+  --cr-link: #a5470a;
+  --cr-link-hover: #7a3304;
+  --cr-danger: #b42318;
+  --cr-focus: #1f6feb;
+  --cr-focus-ring: rgba(184, 80, 12, .25);
+
+  /* Chrome */
+  --cr-nav-bg: rgba(251, 248, 244, .88);
+  --cr-nav-text: #1d2430;
+  --cr-nav-active-bg: #fdebd6;
+  --cr-footer-bg: #1d2430;
+  --cr-footer-text: #e8e2d8;
+
+  /* Shape & depth */
+  --cr-radius: .6rem;
+  --cr-radius-lg: 1rem;
+  --cr-radius-pill: 999px;
+  --cr-shadow: 0 6px 20px rgba(29, 36, 48, .08);
+  --cr-shadow-lift: 0 16px 40px rgba(29, 36, 48, .16);
+  --cr-shadow-btn: 0 6px 16px rgba(184, 80, 12, .30);
+
+  /* Hero */
+  --cr-hero-text: #ffffff;
+  --cr-hero-eyebrow: #ffd29a;
+  --cr-hero-ghost-hover-text: #1d2430;
+  --cr-hero-text-shadow: 0 2px 18px rgba(0, 0, 0, .45);
+  --cr-scrim-top: rgba(15, 20, 30, .35);
+  --cr-scrim-mid: rgba(15, 20, 30, .15);
+  --cr-scrim-bottom: rgba(15, 20, 30, .55);
+
+  /* Illustrated scenes */
+  --cr-sky-top: #3b4a6b;
+  --cr-sky-mid: #e58a3b;
+  --cr-sky-horizon: #ffcf7a;
+  --cr-sun: #fff1c4;
+  --cr-star: rgba(255, 255, 255, 0);
+  --cr-land-far: #6b5a6e;
+  --cr-land-mid: #3c3f52;
+  --cr-land-near: #22252f;
+  --cr-road: #34373f;
+  --cr-road-line: #ffd36b;
+}

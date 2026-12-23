@@ -1,0 +1,13 @@
+<footer class="cr-footer mt-auto py-4">
+  <div class="container text-center">
+    <p class="cr-footer-verse mb-2">{{ site.data.strings.footer.verse }} <cite>{{ site.data.strings.footer.ref }}</cite></p>
+    {% if site.contact_email != "" or site.linkedin_url != "" or site.whatsapp_url != "" %}
+    <div class="d-flex gap-3 justify-content-center mb-3">
+      {% if site.contact_email != "" %}<a class="cr-social-icon" href="mailto:{{ site.contact_email }}" aria-label="Email"><i class="bi bi-envelope" aria-hidden="true"></i></a>{% endif %}
+      {% if site.linkedin_url != "" %}<a class="cr-social-icon" href="{{ site.linkedin_url }}" rel="noopener" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>{% endif %}
+      {% if site.whatsapp_url != "" %}<a class="cr-social-icon" href="{{ site.whatsapp_url }}" rel="noopener" target="_blank" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>{% endif %}
+    </div>
+    {% endif %}
+    <p class="small cr-muted mb-0">&copy; {{ site.time | date: "%Y" }} {{ site.title }} &middot; {{ site.tagline }}</p>
+  </div>
+</footer>

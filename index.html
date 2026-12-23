@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% assign s = site.data.strings %}
+{% capture actions %}<a class="btn btn-lg cr-btn-primary" href="#gospel"><i class="bi bi-book me-2" aria-hidden="true"></i>{{ s.hero.learn }}</a><a class="btn btn-lg cr-btn-ghost" href="{{ '/blog/' | relative_url }}"><i class="bi bi-signpost-split me-2" aria-hidden="true"></i>{{ s.hero.blog }}</a>{% endcapture %}
+{% include hero.html scene="truckstop" height="full" eyebrow=s.hero.eyebrow title=s.hero.title lead=s.hero.lead actions=actions %}
+
+<section class="cr-section" id="gospel">
+  <div class="container">
+    <h2 class="cr-section-title cr-reveal">{{ s.gospel.title }}</h2>
+    <p class="cr-section-intro cr-reveal">{{ s.gospel.intro }}</p>
+    <div class="row g-4 cr-steps">
+      {% for step in s.gospel.steps %}
+      <div class="col-12 col-md-6 col-lg-3 cr-reveal">
+        <div class="cr-step"><span class="cr-step-num">{{ forloop.index }}</span>
+          <h3 class="h5">{{ step.title }}</h3>
+          <blockquote>{{ step.verse }}<cite>{{ step.ref }}</cite></blockquote>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include hero.html scene="hillcross" heading="h2" eyebrow=s.name.eyebrow title=s.name.title lead=s.name.lead %}
+
+<section class="cr-section cr-section-tinted">
+  <div class="container">
+    <h2 class="cr-section-title cr-reveal">{{ s.blog.latest }}</h2>
+    <p class="cr-section-intro cr-reveal">{% if site.posts.size > 0 %}{{ s.blog.intro }}{% else %}{{ s.blog.empty }}{% endif %}</p>
+    {% if site.posts.size > 0 %}
+    <div class="cr-road-log">
+      {% for post in site.posts limit: 3 %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+    <p class="text-center mt-4 mb-0"><a class="btn cr-btn-outline" href="{{ '/blog/' | relative_url }}">{{ s.blog.all }}</a></p>
+    {% endif %}
+  </div>
+</section>

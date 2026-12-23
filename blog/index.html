@@ -1,0 +1,16 @@
+---
+layout: default
+title: Blog
+description: Updates from Cross-Roads, a truck-stop ministry - stops, conversations and answered prayers from the road.
+---
+{% assign s = site.data.strings.blog %}
+{% include hero.html scene="crossroads" eyebrow=s.eyebrow title=s.title lead=s.lead %}
+<section class="cr-section cr-section-tinted">
+  <div class="container">
+    <h2 class="cr-section-title cr-reveal">{{ s.latest }}</h2>
+    <p class="cr-section-intro cr-reveal">{% if site.posts.size > 0 %}{{ s.intro }}{% else %}{{ s.empty }}{% endif %}</p>
+    <div class="cr-road-log">
+      {% for post in site.posts %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+  </div>
+</section>

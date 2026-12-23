@@ -1,0 +1,10 @@
+{% assign p = include.post %}
+<article class="card cr-card cr-road-post cr-reveal">
+  {% if p.photo %}<img class="cr-road-photo" src="{{ p.photo | relative_url }}" alt="{{ p.photo_alt | escape }}" loading="lazy" decoding="async">{% endif %}
+  <div class="card-body">
+    <p class="cr-eyebrow cr-road-meta">{% include post-meta.html post=p %}</p>
+    <h3 class="h4 card-title"><a class="cr-post-link" href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h3>
+    <p class="card-text">{{ p.description | default: p.excerpt | strip_html | normalize_whitespace | truncatewords: 45 }}</p>
+    <span class="cr-post-more" aria-hidden="true">{{ site.data.strings.blog.read }} <i class="bi bi-arrow-right"></i></span>
+  </div>
+</article>

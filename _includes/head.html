@@ -1,0 +1,13 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f3a5f">
+{% seo %}
+{% feed_meta %}
+<link rel="icon" type="image/png" href="{{ '/assets/img/brand/crossroads-logo-360.png' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/vendor/bootstrap/bootstrap.min.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/vendor/bootstrap-icons/bootstrap-icons.min.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/vendor/fonts/fonts.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/crossroads.css' | relative_url }}">
+{% for t in site.data.themes %}<link rel="stylesheet" href="{{ '/assets/css/themes/' | append: t.id | append: '.css' | relative_url }}">
+{% endfor %}<link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
+<script src="{{ '/assets/js/theme.js' | relative_url }}"></script>

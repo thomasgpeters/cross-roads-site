@@ -1,0 +1,28 @@
+# Cross-Roads public site settings. GitHub Pages rebuilds the site after every push to main.
+title: Cross-Roads
+tagline: The Gospel on the open road
+description: Cross-Roads is a truck-stop ministry sharing the Gospel of the Lord Jesus Christ with drivers and workers on the road.
+lang: en
+
+url: "https://thomasgpeters.github.io"
+baseurl: "/cross-roads-site"      # becomes "" when a custom domain is connected
+timezone: America/New_York
+
+# Each link appears in the footer once it is filled in. These are PUBLIC.
+contact_email: ""
+linkedin_url: ""
+whatsapp_url: ""
+
+permalink: /blog/:year/:month/:title/
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "" }
+    values: { image: /assets/img/hero/truckstop-dawn.jpg }
+  - scope: { path: "_posts", type: posts }
+    values: { layout: post }
+
+exclude: [CLAUDE.md, README.md, tools, Gemfile, Gemfile.lock, vendor]

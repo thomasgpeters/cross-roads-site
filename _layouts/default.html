@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}" class="cr-theme-light" data-bs-theme="light" data-cr-themes="{% for t in site.data.themes %}{{ t.id }}:{{ t.mode }}{% unless forloop.last %},{% endunless %}{% endfor %}">
+<head>
+{% include head.html %}
+</head>
+<body>
+<div class="cr-root d-flex flex-column min-vh-100">
+  <a class="visually-hidden-focusable cr-skip-link" href="#main">Skip to main content</a>
+  {% include navbar.html %}
+  <main class="cr-main flex-grow-1" id="main">
+{{ content }}
+  </main>
+  {% include footer.html %}
+</div>
+<script src="{{ '/assets/vendor/bootstrap/bootstrap.bundle.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/parallax.js' | relative_url }}"></script>
+</body>
+</html>

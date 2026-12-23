@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Theme: Dark — "night haul"
+   Deep navy cab-at-night palette, amber running-light accents, starry scenes.
+   ========================================================================== */
+html.cr-theme-dark {
+  --cr-color-scheme: dark;
+
+  --cr-font-heading: "Oswald", "Arial Narrow", system-ui, sans-serif;
+  --cr-font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cr-heading-tracking: .01em;
+
+  --cr-bg: #0d131d;
+  --cr-surface: #151e2c;
+  --cr-surface-alt: #111926;
+  --cr-text: #e7ecf3;
+  --cr-muted: #9aa6b8;
+  --cr-border: #263346;
+  --cr-quote-bg: #1a2434;
+  --cr-input-bg: #0f1724;
+  --cr-icon-bg: #2a2416;
+
+  --cr-primary: #f5a623;
+  --cr-primary-hover: #ffbd4a;
+  --cr-primary-contrast: #1a1205;
+  --cr-accent: #f5a623;
+  --cr-cross-accent: #f5a623;
+  --cr-link: #ffbd4a;
+  --cr-link-hover: #ffd58a;
+  --cr-danger: #ff6b5e;
+  --cr-focus: #7cb7ff;
+  --cr-focus-ring: rgba(245, 166, 35, .3);
+
+  --cr-nav-bg: rgba(13, 19, 29, .85);
+  --cr-nav-text: #e7ecf3;
+  --cr-nav-active-bg: #1f2a3b;
+  --cr-toggler-filter: invert(1);
+  --cr-footer-bg: #080c13;
+  --cr-footer-text: #b9c3d2;
+
+  --cr-radius: .6rem;
+  --cr-radius-lg: 1rem;
+  --cr-radius-pill: 999px;
+  --cr-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+  --cr-shadow-lift: 0 16px 40px rgba(0, 0, 0, .5);
+  --cr-shadow-btn: 0 6px 18px rgba(245, 166, 35, .25);
+
+  --cr-hero-text: #ffffff;
+  --cr-hero-eyebrow: #f5c26b;
+  --cr-hero-ghost-hover-text: #0d131d;
+  --cr-hero-text-shadow: 0 2px 18px rgba(0, 0, 0, .6);
+  --cr-scrim-top: rgba(5, 8, 14, .55);
+  --cr-scrim-mid: rgba(5, 8, 14, .35);
+  --cr-scrim-bottom: rgba(5, 8, 14, .75);
+
+  --cr-sky-top: #04070f;
+  --cr-sky-mid: #0f1d3a;
+  --cr-sky-horizon: #2b3f6b;
+  --cr-sun: #dfe8ff;           /* reads as the moon */
+  --cr-star: #ffffff;
+  --cr-land-far: #1b2540;
+  --cr-land-mid: #111829;
+  --cr-land-near: #0a0f1a;
+  --cr-road: #1b2130;
+  --cr-road-line: #f5a623;
+}
+
+/* Bootstrap 5.2 has no dark mode — patch the few components we use. */
+html.cr-theme-dark .alert-success { background: #12321f; color: #b6f0c9; border-color: #1f5735; }
+html.cr-theme-dark .alert-warning { background: #3a2c0c; color: #ffe19a; border-color: #5c4614; }
+html.cr-theme-dark .alert-danger  { background: #3d1513; color: #ffc2bc; border-color: #64231f; }

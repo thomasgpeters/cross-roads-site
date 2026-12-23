@@ -1,0 +1,55 @@
+# All fixed wording on the site. Scripture is quoted from the King James Version.
+nav:
+  home: Home
+  gospel: The Gospel
+  blog: Blog
+
+hero:
+  eyebrow: Cross-Roads Ministry
+  title: Would you like to hear the Gospel of the Lord Jesus Christ?
+  lead: “Gospel” means good news — and it is good news indeed. Shared one conversation at a time, at truck stops, loading docks and wherever the road leads.
+  learn: Hear the Good News
+  blog: Read the blog
+
+gospel:
+  title: The Good News, in four mile markers
+  intro: Everything below comes straight from the Bible. Take your time with it.
+  steps:
+    - title: We all fall short
+      verse: “For all have sinned, and come short of the glory of God.”
+      ref: Romans 3:23
+    - title: Sin has a cost — God offers a gift
+      verse: “For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord.”
+      ref: Romans 6:23
+    - title: Christ died and rose again
+      verse: “Christ died for our sins according to the scriptures; and that he was buried, and that he rose again the third day.”
+      ref: 1 Corinthians 15:3–4
+    - title: Believe and be saved
+      verse: “If thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine heart that God hath raised him from the dead, thou shalt be saved.”
+      ref: Romans 10:9
+
+name:
+  eyebrow: Why “Cross-Roads”?
+  title: The Cross, and the road
+  lead: The cross is where Christ died for us. The road is where this ministry lives — over-the-road, one stop at a time. Where they meet, lives change.
+
+blog:
+  eyebrow: On the Road
+  title: Where the ministry happens
+  lead: Truck stops, rest areas, loading docks and job sites — the places most churches never reach.
+  latest: Latest from the road
+  intro: Stops, conversations and answered prayers, newest first.
+  empty: The first update from the road is coming soon.
+  read: Read more
+  all: All posts
+  newer: Newer
+  older: Older
+
+notfound:
+  title: Wrong exit
+  lead: That page doesn’t exist. Let’s get you back on the road.
+  action: Back to the home page
+
+footer:
+  verse: “Go ye into all the world, and preach the gospel to every creature.”
+  ref: Mark 16:15

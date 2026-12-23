@@ -1,0 +1,9 @@
+---
+layout: default
+title: Wrong exit
+permalink: /404.html
+sitemap: false
+---
+{% assign s = site.data.strings.notfound %}
+{% capture actions %}<a class="btn btn-lg cr-btn-primary" href="{{ '/' | relative_url }}">{{ s.action }}</a>{% endcapture %}
+{% include hero.html scene="openroad" height="full" title=s.title lead=s.lead actions=actions %}

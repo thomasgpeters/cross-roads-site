@@ -1,0 +1,14 @@
+{% comment %} scene, height (full|band), eyebrow, title, lead, actions (HTML) {% endcomment %}
+{% assign scene_file = 'scenes/' | append: include.scene | append: '.html' %}
+<section class="cr-hero cr-hero-{{ include.height | default: 'band' }}">
+  <div class="cr-hero-layers" aria-hidden="true">
+    {% include {{ scene_file }} %}
+    <div class="cr-hero-scrim"></div>
+  </div>
+  <div class="container cr-hero-content cr-reveal">
+    {% if include.eyebrow %}<p class="cr-eyebrow">{{ include.eyebrow }}</p>{% endif %}
+    {% if include.heading == 'h2' %}<h2 class="cr-hero-title">{{ include.title }}</h2>{% else %}<h1 class="cr-hero-title">{{ include.title }}</h1>{% endif %}
+    {% if include.lead %}<p class="cr-hero-lead">{{ include.lead }}</p>{% endif %}
+    {% if include.actions %}<div class="cr-hero-actions d-flex flex-wrap gap-2 justify-content-center">{{ include.actions }}</div>{% endif %}
+  </div>
+</section>
